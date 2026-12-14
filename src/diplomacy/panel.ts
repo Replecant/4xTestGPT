@@ -1,3 +1,4 @@
+import { personality } from '../ai/personality.ts'
 import {
   actions,
   states,
@@ -73,6 +74,7 @@ export function embassyPanel(
       '</nav>'
     if (!b) d.innerHTML += '<p>В мире нет других держав. Налётчики не ведут переговоров.</p>'
     else {
+      const ai = personality(b.culture!)
       const key = b.realm!,
         r = t.get(key)!,
         lands = all.filter((x) => x.realm === key)
@@ -89,7 +91,14 @@ export function embassyPanel(
         side(b) +
         ' · ' +
         status(key) +
-        '</h3><b>Отношения ' +
+        '</h3><small>' +
+        ai.label +
+        '</small><p>Расширение каждые ' +
+        ai.expansionInterval +
+        ' ходов.' +
+        (ai.pragmatic ? ' Предпочитает урожайные земли и побережье.' : '') +
+        (!ai.aggressive ? ' Не объявляет войну и не совершает набегов. Защищает свои земли.' : '') +
+        '</p><b>Отношения ' +
         signed(r.score) +
         '</b><meter min="-100" max="100" low="-20" high="39" optimum="100" value="' +
         r.score +
@@ -97,7 +106,13 @@ export function embassyPanel(
         '<p>' +
         (r.status === 'peace'
           ? (truce ? 'Перемирие до начала хода ' + r.warAt + '. ' : '') +
-            'Общая граница без договора и перемирия даёт −3 за ход. При −40 сосед объявит войну.'
+            (ai.aggressive
+              ? 'Общая граница без договора и перемирия даёт −' +
+                ai.borderLoss +
+                ' за ход. При ' +
+                ai.warThreshold +
+                ' сосед объявит войну.'
+              : 'Общая граница не ухудшает отношения.')
           : r.status === 'war'
             ? 'Отношения −2 за ход. Для атаки нужна общая граница.'
             : 'Договор исключает нападение и даёт +2 за ход.') +

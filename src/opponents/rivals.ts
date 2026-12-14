@@ -1,3 +1,4 @@
+import { personality, selectProvince } from '../ai/personality.ts'
 import { cultures, garrison, availableRivals, type Culture } from './cultures.ts'
 import type { Region } from '../world/world.ts'
 import { banners, camps, alive, type Keep } from './raiders.ts'
@@ -51,22 +52,14 @@ export function populateWorld(
   ]
 }
 export function expand(bases: Keep[], turn: number, blocked: Region[]) {
-  if (turn % 6) return
   for (let id = 0; id < banners.length; id++) {
     const own = bases.filter((b) => alive(b) && b.realm === id)
     if (!own.some((b) => b.tier === 2) || own.length >= 4) continue
+    if (turn % personality(own[0].culture!).expansionInterval) continue
     const pool = own
       .flatMap((b) => [...b.r.adj.keys()])
       .filter((r) => !r.owner && r.type !== 5 && !blocked.includes(r))
-    if (pool.length)
-      bases.push(
-        occupy(
-          pool[Math.floor(Math.random() * pool.length)],
-          id,
-          turn,
-          own[0].culture!,
-          own[0].capital!,
-        ),
-      )
+    const target = selectProvince(own[0].culture!, pool)
+    if (target) bases.push(occupy(target, id, turn, own[0].culture!, own[0].capital!))
   }
 }

@@ -1,3 +1,4 @@
+import { personality } from '../ai/personality.ts'
 import type { Keep } from '../opponents/raiders.ts'
 export const states = { peace: 'Мир', pact: 'Ненападение', alliance: 'Военный союз', war: 'Война' }
 export const actions = {
@@ -93,8 +94,10 @@ export function diplomacyTurn(table: Embassy, bases: Keep[], near: (b: Keep) => 
     }
     if (r.status === 'peace') {
       if (own.some(near) && s.turn >= r.warAt) {
-        adjust(r, -3)
-        if (r.score <= -40 && negotiate(r, 'war', s)) wars.push(id)
+        const ai = personality(own[0].culture!)
+        if (!ai.aggressive) continue
+        adjust(r, -ai.borderLoss)
+        if (r.score <= ai.warThreshold && negotiate(r, 'war', s)) wars.push(id)
       }
     } else adjust(r, r.status === 'war' ? -2 : 2)
   }

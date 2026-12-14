@@ -1,3 +1,4 @@
+import { personality } from '../ai/personality.ts'
 import { cultures, type Culture } from './cultures.ts'
 import type { Region } from '../world/world.ts'
 import { total } from '../military/combat.ts'
@@ -77,7 +78,8 @@ export function tick(
   const incoming: Conflict[] = []
   for (const b of bases) {
     if (!alive(b)) continue
-    if (!mayAttack(b) && b.raid) {
+    const canRaid = mayAttack(b) && (b.realm === undefined || personality(b.culture!).aggressive)
+    if (!canRaid && b.raid) {
       const force = b.raid.force
       b.guard = b.guard.map((n, i) => n + force[i])
       delete b.raid
@@ -89,7 +91,7 @@ export function tick(
     const n = total(b.guard)
     if (turn % 3 === 0 && n < capacities[b.tier])
       b.guard[(b.culture ? cultures[b.culture].reinforce : types[b.tribe])[n]]++
-    if (!mayAttack(b) || turn < b.next) continue
+    if (!canRaid || turn < b.next) continue
     const targets = land.filter((r) => b.r.adj.has(r) && r.owner && r.owner !== 'raiders')
     if (!targets.length || total(b.guard) < 3) continue
     const target = targets[Math.floor(random() * targets.length)]
