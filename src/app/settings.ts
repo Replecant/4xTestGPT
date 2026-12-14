@@ -1,3 +1,4 @@
+import { availableRivals, cultures, type Culture } from '../opponents/cultures.ts'
 export type Options = { size: number; low: number; high: number; rivals: number }
 export function settings(root: HTMLElement) {
   const box = document.createElement('div')
@@ -25,15 +26,24 @@ export function settings(root: HTMLElement) {
           '<label><span>' +
           s +
           '</span> <b></b><input type="range" min="0" value="' +
-          [12, 16, 2][i] +
+          [12, 16, 1][i] +
           '"></label>',
       )
       .join('') +
-    '<p>Первая держава получит другую культуру. Затем культуры чередуются. Значение 0 отключает соответствующих противников.</p>'
+    '<p></p>'
   const [random, a, b, c] = box.querySelectorAll('input')
   const buttons = box.querySelectorAll('button')
   let size = 1
+  let roster: Culture[] = []
   function update() {
+    box.querySelector('p')!.textContent =
+      (+c.value
+        ? 'Соперники — ' +
+          roster
+            .slice(0, +c.value)
+            .map((id) => cultures[id].name)
+            .join(', ')
+        : 'Без других держав') + '. Обители нейтралов настраиваются отдельно.'
     b.parentElement!.hidden = !random.checked
     a.previousElementSibling!.previousElementSibling!.textContent = random.checked
       ? 'Минимум обителей'
@@ -46,7 +56,7 @@ export function settings(root: HTMLElement) {
         size = i
         buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === el)))
         a.max = b.max = String([12, 18, 30][i])
-        c.max = String([3, 5, 8][i])
+        if (roster.length) c.max = String(Math.min(roster.length, [3, 5, 8][i]))
         update()
       }),
   )
@@ -67,6 +77,12 @@ export function settings(root: HTMLElement) {
   buttons[1].click()
   return {
     box,
+    selectPlayer(player: string) {
+      roster = availableRivals(player)
+      c.max = String(Math.min(roster.length, [3, 5, 8][size]))
+      c.disabled = !roster.length
+      update()
+    },
     read: (): Options => ({
       size: [96, 162, 270][size],
       low: +a.value,
