@@ -19,7 +19,7 @@ export function settings(root: HTMLElement) {
       )
       .join('') +
     '</div><label><input type="checkbox"> Случайное число обителей</label>' +
-    ['Обители нейтралов', 'Максимум', 'Вражеские державы']
+    ['Обители нейтралов', 'Максимум', 'Державы-соперники']
       .map(
         (s, i) =>
           '<label><span>' +
@@ -29,7 +29,7 @@ export function settings(root: HTMLElement) {
           '"></label>',
       )
       .join('') +
-    '<p>Каждая держава начинает с одной столицы. Значение 0 отключает соответствующих противников.</p>'
+    '<p>Первая держава получит другую культуру. Затем культуры чередуются. Значение 0 отключает соответствующих противников.</p>'
   const [random, a, b, c] = box.querySelectorAll('input')
   const buttons = box.querySelectorAll('button')
   let size = 1

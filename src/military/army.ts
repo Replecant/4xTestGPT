@@ -41,6 +41,7 @@ export function armyMenu(
     conflict = c
     message = ''
     battle = encounter(a, false, get().research, c.force, c.base.culture)
+    battle.morale[0] += c.support ?? 0
     if (!total(a.counts)) {
       battle.result = 'Поражение'
       result(battle)
@@ -231,7 +232,10 @@ export function armyMenu(
       total(b.own) +
       ' отр.<br>Дух ' +
       b.morale[0] +
-      ' / 6</div><div>Соперник · ' +
+      ' / ' +
+      (6 + (conflict?.support ?? 0)) +
+      (conflict?.support ? ' · Союзники +' + conflict.support : '') +
+      '</div><div>Соперник · ' +
       total(b.enemy) +
       ' отр.<br>Дух ' +
       b.morale[1] +

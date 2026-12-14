@@ -15,6 +15,7 @@ writeFileSync(
     .replace(
       'ATLASCSS',
       read('styles/atlas.css', 'utf8') +
+        read('styles/diplomacy.css', 'utf8') +
         read('styles/factions.css', 'utf8')
           .replace('THRONEART', data('assets/throne.png', 'image/png'))
           .replace('CITYIMAGE', data('assets/fancesca.png', 'image/png')),

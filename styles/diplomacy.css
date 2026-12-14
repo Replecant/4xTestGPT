@@ -1,0 +1,97 @@
+#atlas #embassy {
+  width: min(710px, 95vw);
+  max-height: 92dvh;
+  padding: 0 20px 16px;
+  background: linear-gradient(140deg, #203c3c, #091b23 65%);
+  text-align: left;
+  font: 17px Book;
+  color: #f3e4c0;
+}
+#embassy .envoyHead {
+  position: sticky;
+  top: 0;
+  background: #152e31;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  z-index: 1;
+}
+#embassy h2,
+#embassy h3 {
+  margin: 3px 0;
+  font: 30px Royal;
+  color: #ffe1a6;
+}
+#embassy h3 {
+  font-size: 25px;
+}
+#embassy small {
+  display: block;
+  color: #dfc38d;
+  font: 15px Book;
+}
+#embassy nav {
+  display: flex;
+  overflow: auto;
+  gap: 5px;
+  padding-bottom: 6px;
+}
+#atlas #embassy button {
+  margin: 3px 0;
+  padding: 8px 12px;
+  font: 18px Book;
+  color: #ffe7bc;
+  border: 1px solid #977344;
+  background: #0f232b;
+}
+#atlas #embassy nav button {
+  flex: 1 0 auto;
+}
+#atlas #embassy button:is(:hover, [aria-pressed='true']) {
+  background: #73432b;
+}
+#atlas #embassy button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  background: #212d31;
+}
+#embassy section {
+  margin-top: 8px;
+  border: 1px solid #b9985c70;
+  padding: 14px;
+  background: #08151b80;
+}
+#atlas #embassy section button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+#embassy section button small {
+  text-align: right;
+  max-width: 56%;
+}
+#embassy p {
+  margin: 8px 0;
+  line-height: 1.24;
+}
+#embassy meter {
+  width: 100%;
+  height: 18px;
+}
+#embassy [role='status'] {
+  color: #b6ebb4;
+}
+@media (max-width: 1050px) {
+  #atlas #commands #build,
+  #atlas #commands #threats {
+    grid-column: span 2;
+  }
+  #atlas[data-culture='fancesca'] #commands #build,
+  #atlas[data-culture='fancesca'] #commands #threats {
+    grid-column: auto;
+  }
+}

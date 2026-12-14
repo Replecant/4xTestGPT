@@ -39,7 +39,7 @@ export type Keep = {
   next: number
   raid?: { target: Region; force: number[]; due: number }
 }
-export type Conflict = { base: Keep; target?: Region; force: number[] }
+export type Conflict = { base: Keep; target?: Region; support?: number; force: number[] }
 function delay(random: () => number) {
   return 4 + Math.floor(random() * 5)
 }
@@ -67,10 +67,21 @@ export function camps(sites: Region[], home: Region, random = Math.random, count
   }
   return bases
 }
-export function tick(bases: Keep[], land: Region[], turn: number, random = Math.random) {
+export function tick(
+  bases: Keep[],
+  land: Region[],
+  turn: number,
+  random = Math.random,
+  mayAttack: (b: Keep) => boolean = (b) => b.realm === undefined,
+) {
   const incoming: Conflict[] = []
   for (const b of bases) {
     if (!alive(b)) continue
+    if (!mayAttack(b) && b.raid) {
+      const force = b.raid.force
+      b.guard = b.guard.map((n, i) => n + force[i])
+      delete b.raid
+    }
     if (b.raid) {
       if (turn >= b.raid.due) incoming.push({ base: b, ...b.raid })
       continue
@@ -78,7 +89,7 @@ export function tick(bases: Keep[], land: Region[], turn: number, random = Math.
     const n = total(b.guard)
     if (turn % 3 === 0 && n < capacities[b.tier])
       b.guard[(b.culture ? cultures[b.culture].reinforce : types[b.tribe])[n]]++
-    if (turn < b.next) continue
+    if (!mayAttack(b) || turn < b.next) continue
     const targets = land.filter((r) => b.r.adj.has(r) && r.owner && r.owner !== 'raiders')
     if (!targets.length || total(b.guard) < 3) continue
     const target = targets[Math.floor(random() * targets.length)]

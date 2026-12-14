@@ -1,3 +1,12 @@
+import {
+  establish,
+  hostile,
+  support,
+  diplomacyTurn,
+  type Embassy,
+  states,
+} from '../diplomacy/relations.ts'
+import { embassyPanel } from '../diplomacy/panel.ts'
 import { populateWorld, expand } from './rivals.ts'
 import {
   alive,
@@ -30,15 +39,20 @@ export function hostiles(
   const end = root.querySelector<HTMLButtonElement>('#endTurn')!
   const active = () => bases.filter(alive)
   const near = (b: Keep) => bank.land().some((r) => b.r.adj.has(r))
+  let table: Embassy = new Map()
+  const diplomacy = embassyPanel(
+    root,
+    bank,
+    () => table,
+    active,
+    near,
+    (b) => focus(b.r),
+  )
   const count = (arr: number[]) =>
     arr.flatMap((n, i) => (n ? [units[i].name + ' × ' + n] : [])).join(' · ')
   function badge() {
     const n = active().filter((b) => b.raid).length
-    btn.textContent = queue.length
-      ? '⚠ Защита · ' + queue.length
-      : n
-        ? '⚠ Набег · ' + n
-        : 'Противники'
+    btn.textContent = queue.length ? '⚠ Защита · ' + queue.length : n ? '⚠ Набег · ' + n : 'Угрозы'
     btn.classList.toggle('alarm', n > 0)
   }
   function show(title: string, body: string, actions: [string, () => void][]) {
@@ -59,8 +73,10 @@ export function hostiles(
     d.showModal()
   }
   function fight(c: Conflict) {
+    if (!hostile(c.base, table)) return
+    c.support = support(table)
     if (!c.target) last = bank.state().turn
-    else queue.shift()
+    else queue = queue.filter((x) => x !== c)
     root.dispatchEvent(new CustomEvent('conflict', { detail: c }))
     badge()
   }
@@ -69,7 +85,10 @@ export function hostiles(
     const actions: [string, () => void][] = []
     const busy = end.disabled
     if (pending && !busy) actions.push(['Защитить · ' + pending.target!.name, () => fight(pending)])
-    const can = near(b) && !busy && !queue.length && last !== bank.state().turn
+    const atWar = hostile(b, table)
+    if (b.realm !== undefined && !busy && !queue.length)
+      actions.push(['Дипломатия · ' + states[table.get(b.realm)!.status], () => diplomacy(b.realm)])
+    const can = atWar && near(b) && !busy && !queue.length && last !== bank.state().turn
     if (can) actions.push(['Атаковать', () => fight({ base: b, force: b.guard })])
     actions.push(['Показать на карте', () => focus(b.r)])
     show(
@@ -96,17 +115,19 @@ export function hostiles(
             '</p></div>'
           : '') +
         '<p>' +
-        (!near(b)
-          ? 'Для атаки нужна общая граница.'
-          : busy
-            ? 'Завершите текущий бой.'
-            : queue.length
-              ? 'Сначала отразите набеги.'
-              : !can
-                ? 'Одна атака за ход.'
-                : 'Победа освободит землю для поселенцев и принесёт ' +
-                  [30, 55, 90][b.tier] +
-                  ' золота.') +
+        (!atWar
+          ? 'Нападение возможно только в состоянии войны.'
+          : !near(b)
+            ? 'Для атаки нужна общая граница.'
+            : busy
+              ? 'Завершите текущий бой.'
+              : queue.length
+                ? 'Сначала отразите набеги.'
+                : !can
+                  ? 'Одна атака за ход.'
+                  : 'Победа освободит землю для поселенцев и принесёт ' +
+                    [30, 55, 90][b.tier] +
+                    ' золота.') +
         '</p>',
       actions,
     )
@@ -116,14 +137,14 @@ export function hostiles(
       (a, b) => Number(!!b.raid) - Number(!!a.raid) || Number(near(b)) - Number(near(a)),
     )
     show(
-      'Противники',
+      'Угрозы',
       '<p>' +
         (arr.length
           ? 'Державы · ' +
             new Set(arr.filter((b) => b.realm !== undefined).map((b) => b.realm)).size +
             ' · Обители · ' +
             arr.filter((b) => b.realm === undefined).length +
-            '</p><p>Державы занимают соседнюю землю раз в 6 ходов, до 4 провинций. Потеря столицы останавливает расширение. Гарнизоны восстанавливают один отряд каждые три хода в отсутствие похода. Набеги происходят с интервалом 4–8 ходов.'
+            '</p><p>Державы занимают соседнюю землю раз в 6 ходов, до 4 провинций. Потеря столицы останавливает расширение. Гарнизоны восстанавливают один отряд каждые три хода в отсутствие похода. Нейтралы и державы в состоянии войны совершают набеги с интервалом 4–8 ходов.'
           : 'Противников нет.') +
         '</p>',
       arr.map((b) => [
@@ -150,6 +171,7 @@ export function hostiles(
     true,
   )
   root.addEventListener('resolved', () => {
+    for (const id of table.keys()) if (!active().some((b) => b.realm === id)) table.delete(id)
     badge()
     draw()
   })
@@ -158,7 +180,18 @@ export function hostiles(
       ...bank.state().units.flatMap((u) => u.path),
       ...bank.scout().path,
     ])
-    queue = tick(bases, bank.land(), bank.state().turn)
+    const wars = diplomacyTurn(table, active(), near, bank.state())
+    queue = tick(bases, bank.land(), bank.state().turn, Math.random, (b) => hostile(b, table))
+    if (wars.length) {
+      const names = wars.map((id) => side(active().find((b) => b.realm === id)!))
+      show(
+        'Объявлена война',
+        '<p>' + names.join(', ') + '</p><p>Отношения на границе упали до −40.</p>',
+        queue.length ? [['К обороне', () => inspect(queue[0].base)]] : [],
+      )
+      badge()
+      return
+    }
     badge()
     if (queue.length) inspect(queue[0].base)
     else {
@@ -224,6 +257,7 @@ export function hostiles(
     paint,
     reset(sites: Region[], home: Region, o: import('../app/settings.ts').Options) {
       bases = populateWorld(sites, home, o)
+      table = establish(bases, home.owner!)
       last = 0
       queue = []
       badge()
