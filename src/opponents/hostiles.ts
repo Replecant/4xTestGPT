@@ -130,6 +130,7 @@ export function hostiles(
         (b.raid ? '⚠ ' + b.raid.target.name + ' ← ' : near(b) ? '◆ ' : '') +
           b.r.name +
           ' · ' +
+          (b.culture ? side(b) + ' · ' : '') +
           rank(b) +
           ' · ' +
           total(b.guard),

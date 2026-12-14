@@ -40,7 +40,7 @@ export function armyMenu(
     const c: Conflict = (e as CustomEvent).detail
     conflict = c
     message = ''
-    battle = encounter(a, false, get().research, c.force)
+    battle = encounter(a, false, get().research, c.force, c.base.culture)
     if (!total(a.counts)) {
       battle.result = 'Поражение'
       result(battle)

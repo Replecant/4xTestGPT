@@ -1,3 +1,4 @@
+import { cultures, type Culture } from './cultures.ts'
 import type { Region } from '../world/world.ts'
 import { total } from '../military/combat.ts'
 export const forts = ['Лагерь', 'Форпост', 'Цитадель']
@@ -29,6 +30,8 @@ const types = [
 ]
 export type Keep = {
   realm?: number
+  culture?: Culture
+  capital?: string
   r: Region
   tier: number
   tribe: number
@@ -73,7 +76,8 @@ export function tick(bases: Keep[], land: Region[], turn: number, random = Math.
       continue
     }
     const n = total(b.guard)
-    if (turn % 3 === 0 && n < capacities[b.tier]) b.guard[types[b.tribe][n]]++
+    if (turn % 3 === 0 && n < capacities[b.tier])
+      b.guard[(b.culture ? cultures[b.culture].reinforce : types[b.tribe])[n]]++
     if (turn < b.next) continue
     const targets = land.filter((r) => b.r.adj.has(r) && r.owner && r.owner !== 'raiders')
     if (!targets.length || total(b.guard) < 3) continue
@@ -135,7 +139,7 @@ export function conclude(
     '.'
   )
 }
-export const realms = ['Астера', 'Веллар', 'Корвин', 'Тарнис', 'Ровена', 'Сармат', 'Иллион', 'Дорн']
+
 export const banners = [
   '#9c3033',
   '#3546a0',
@@ -150,4 +154,5 @@ export const alive = (b: Keep) =>
   b.r.owner === (b.realm === undefined ? 'raiders' : 'rival' + b.realm)
 export const rank = (b: Keep) =>
   b.realm === undefined ? forts[b.tier] : b.tier === 2 ? 'Столица' : 'Провинция'
-export const side = (b: Keep) => (b.realm === undefined ? tribes[b.tribe] : realms[b.realm])
+export const side = (b: Keep) =>
+  b.realm === undefined ? tribes[b.tribe] : cultures[b.culture!].name + ' · ' + b.capital

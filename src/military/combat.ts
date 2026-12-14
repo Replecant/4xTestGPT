@@ -7,7 +7,13 @@ export function deploy(counts: number[], random = Math.random) {
     pool.length ? pool.splice(Math.floor(random() * pool.length), 1)[0] : -1,
   )
 }
-export function encounter(a: Army, training: boolean, science = studies(), force?: number[]) {
+export function encounter(
+  a: Army,
+  training: boolean,
+  science = studies(),
+  force?: number[],
+  enemyCulture?: string,
+) {
   const enemy = force
     ? [...force]
     : [
@@ -16,6 +22,7 @@ export function encounter(a: Army, training: boolean, science = studies(), force
         [1, 1, 2, 1, 1, 0],
       ][era(science)]
   return {
+    enemyCulture,
     startCount: total(enemy),
     science,
     training,
@@ -31,10 +38,11 @@ export function encounter(a: Army, training: boolean, science = studies(), force
   }
 }
 export type Battle = ReturnType<typeof encounter>
-export function duel(a: number, b: number, s = studies()) {
+export function duel(a: number, b: number, s = studies(), culture?: string) {
   if (a < 0 || b < 0) return Math.sign(a - b)
   const player = strength(a, s) + (rosterFor(s.culture)[a].beats.includes(b) ? 6 : 0)
-  const rival = 5 + era(s) + (units[b].beats.includes(a) ? 6 : 0)
+  const rival =
+    (culture ? rosterFor(culture)[b].power : 5) + era(s) + (units[b].beats.includes(a) ? 6 : 0)
   return Math.sign(player - rival)
 }
 export function resolve(b: Battle) {
@@ -42,7 +50,7 @@ export function resolve(b: Battle) {
   const delta = [0, 0]
   const lanes = b.left.map((a, i) => {
     const e = b.right[i],
-      v = duel(a, e, b.science)
+      v = duel(a, e, b.science, b.enemyCulture)
     if (v === 0) return 'ничья'
     const loser = v > 0 ? 1 : 0
     delta[loser] += i === 1 ? 2 : 1
