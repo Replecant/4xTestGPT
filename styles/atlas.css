@@ -1,0 +1,1468 @@
+#atlas {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(#1c383b, #07161b);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  font-size: clamp(16px, 1.4vw, 23px);
+}
+#atlas header,
+#atlas nav {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 9px 2vw;
+  background: #0b2025;
+  border-bottom: 1px solid #ba945a;
+}
+#atlas strong {
+  font: 1.5em Royal;
+  color: #ecc88c;
+  letter-spacing: 0.06em;
+}
+#atlas output {
+  margin: auto;
+  text-align: center;
+}
+#atlas button {
+  margin: 0;
+  border: 1px solid #ba945a;
+  background: #133238;
+  padding: 5px 16px;
+  color: #ffe5af;
+}
+#atlas button:hover {
+  background: #29504e;
+}
+#atlas article {
+  position: relative;
+  min-height: 0;
+}
+#atlas canvas {
+  position: static;
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  display: block;
+}
+#atlas canvas:active {
+  cursor: grabbing;
+}
+#atlas aside {
+  position: absolute;
+  bottom: 14px;
+  right: 12px;
+  display: grid;
+  gap: 4px;
+}
+#atlas aside button {
+  font: 23px Georgia;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+#atlas nav {
+  justify-content: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #ba945a;
+  border-bottom: none;
+  gap: 6px 2vw;
+}
+#atlas span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+#atlas span canvas {
+  width: 36px;
+  height: 26px;
+  border: 1px solid #bc9e69;
+  cursor: auto;
+}
+@media (max-width: 820px) {
+  #atlas strong {
+    display: none;
+  }
+  #atlas header button {
+    padding: 5px 7px;
+  }
+  #atlas span canvas {
+    width: 24px;
+    height: 19px;
+  }
+  #atlas span {
+    gap: 3px;
+  }
+  #atlas nav {
+    font-size: 14px;
+  }
+}
+#atlas article {
+  overflow: hidden;
+}
+#atlas .homeSeal {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #291611);
+}
+#atlas .homeSeal svg {
+  width: 100%;
+}
+#atlas aside button svg {
+  width: 24px;
+  margin: auto;
+}
+@media (max-width: 650px) {
+  #atlas header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #atlas output {
+    grid-area: 2/1/3/3;
+    font-size: 14px;
+    min-height: 22px;
+  }
+}
+#atlas {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+#treasury {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: linear-gradient(#18363b, #0d242b);
+  border-bottom: 1px solid #977746;
+  padding: 5px 2vw;
+}
+#atlas #treasury button {
+  font-size: 0.9em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85em;
+  padding: 3px 0;
+  border: 0;
+  border-right: 1px solid #d7b97644;
+  background: transparent;
+  text-align: left;
+  line-height: 1.15;
+  color: #dfceae;
+}
+#atlas #treasury button:hover {
+  background: #ffdb8c10;
+}
+#atlas #treasury svg {
+  width: 2em;
+}
+#treasury b {
+  font: 1.16em Georgia;
+  color: #fff1cd;
+}
+#treasury em {
+  font: normal 0.94em Georgia;
+  margin-left: 0.25em;
+}
+#atlas #treasury #endTurn {
+  display: block;
+  text-align: center;
+  background: linear-gradient(#85402f, #582429);
+  border: 1px solid #d5ab63;
+  justify-self: end;
+  width: 80%;
+  color: #fff2d3;
+  font-size: 1.08em;
+}
+#atlas #treasury #endTurn:hover {
+  filter: brightness(1.25);
+}
+#endTurn small {
+  display: block;
+  font-size: 0.75em;
+  color: #ffe3a5;
+}
+#atlas header {
+  padding-block: 4px;
+  font-size: 0.9em;
+}
+#atlas #finances {
+  padding: 22px;
+  width: min(95vw, 450px);
+  font-size: 18px;
+}
+#atlas #finances h2 {
+  margin-bottom: 12px;
+}
+#finances h3 {
+  font: 25px Royal;
+  margin: 14px 0 6px;
+}
+#finances p {
+  font-size: 16px;
+  text-align: left;
+  line-height: 1.22;
+  color: #ddcfb2;
+  margin: 10px 0;
+}
+#finances .ledger {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff21;
+  padding: 4px 0;
+}
+#finances .ledger b {
+  color: #ebc788;
+}
+#rates {
+  display: flex;
+}
+#atlas #rates button {
+  flex: 1;
+  padding: 6px 0;
+  font-size: 16px;
+}
+#atlas #rates button[aria-pressed='true'] {
+  background: #dfbe7e;
+  color: #14262b;
+}
+#atlas #finances button[data-dismiss] {
+  margin: 15px auto 0;
+  padding: 6px 30px;
+}
+@media (max-width: 730px) {
+  #treasury {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  #atlas #treasury button {
+    font-size: 13px;
+    gap: 0.4em;
+    border: 0;
+  }
+  #atlas #treasury #endTurn {
+    width: 100%;
+    font-size: 15px;
+  }
+  #atlas #treasury svg {
+    width: 1.6em;
+  }
+  #atlas #finances {
+    padding: 14px;
+  }
+}
+#atlas .provinceName {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: #ffe8b3;
+  background: #391e21f2;
+  border: 1px solid #e7bc73;
+  padding: 1px 10px 2px;
+  font:
+    clamp(14px, 1.2vw, 21px) Book,
+    serif;
+  line-height: 1.15;
+  box-shadow: 0 2px 4px #0006;
+}
+#treasury {
+  grid-template-columns: 1fr 1.05fr 1.2fr 0.85fr 1fr;
+}
+#atlas #armyButton span {
+  font: 2.2em Georgia;
+  color: #f1c478;
+}
+#atlas #army {
+  width: min(740px, 96vw);
+  max-height: 94dvh;
+  background: linear-gradient(130deg, #143238, #08181e);
+  padding: 22px 28px;
+  font-size: 18px;
+  color: #f9edd0;
+}
+#army .armyTitle {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid #ba945a66;
+  padding-bottom: 10px;
+}
+#army .armyTitle h2 {
+  margin: 0;
+  text-align: left;
+}
+#atlas #army .armyTitle button {
+  border: none;
+  background: none;
+  font: 28px Georgia;
+  padding: 0 6px;
+}
+#army .funds {
+  margin: 12px 0 4px;
+}
+#army b,
+#army h3 {
+  color: #ffda96;
+}
+#army .summary,
+#army small {
+  display: block;
+  color: #cfcebb;
+  font-size: 16px;
+}
+#army .summary {
+  margin: 6px 0 14px;
+}
+#army .unit {
+  display: grid;
+  grid-template-columns: 44px 1fr 108px 146px;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  border-top: 1px solid #ab976744;
+  padding: 12px 0;
+}
+#army i {
+  font: 29px Georgia;
+  color: #f5c97f;
+  background: #622c32;
+  border: 1px solid #be995c;
+  text-align: center;
+  line-height: 42px;
+}
+#atlas #army button {
+  padding: 7px 10px;
+  margin: auto;
+}
+#atlas #army .unit button {
+  width: 100%;
+}
+#atlas #army button:disabled,
+#atlas #endTurn:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#army .modes,
+#army .morale,
+#army .lanes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+#army .modes section,
+#army .lanes > div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid #b692565e;
+  background: #05141866;
+}
+#army h3 {
+  font: 24px Royal;
+  margin: 0;
+}
+#army p {
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 8px 0 12px;
+}
+#atlas #army .modes button {
+  margin: auto auto 0;
+}
+#atlas #army button[data-do='contract'],
+#atlas #army button[data-do='round'] {
+  background: #743035;
+}
+#atlas #army button:enabled:hover {
+  filter: brightness(1.35);
+}
+#army .lanes {
+  grid-template-columns: repeat(3, 1fr);
+}
+#army .lanes > div {
+  padding: 10px;
+  min-width: 0;
+}
+#army .enemy {
+  padding: 9px 0;
+  margin: 8px 0;
+  background: #5e2b31;
+  color: #ffe3b9;
+}
+#army label {
+  display: block;
+  font-size: 15px;
+  margin: 0;
+}
+#army select {
+  width: 100%;
+  padding: 8px 0;
+  background: #19454a;
+  border: 1px solid #bc995e;
+  color: #fff2cf;
+  font:
+    17px Book,
+    Georgia;
+}
+#army .morale > div {
+  border-left: 3px solid #72b4a8;
+}
+#army .morale > div + div {
+  border-color: #c16160;
+}
+#army .history,
+#army details {
+  font-size: 16px;
+  text-align: left;
+  margin-top: 12px;
+}
+#army summary {
+  cursor: pointer;
+  color: #f7d292;
+}
+#army .result {
+  padding: 15px;
+  background: #091e23;
+}
+@media (max-width: 860px) {
+  #treasury {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  #atlas #treasury button {
+    grid-column: span 2;
+    font-size: 13px;
+    gap: 0.3em;
+  }
+  #atlas #treasury #armyButton,
+  #atlas #treasury #endTurn {
+    grid-column: span 3;
+  }
+  #atlas #treasury svg {
+    width: 1.5em;
+  }
+}
+@media (max-width: 580px) {
+  #atlas #army {
+    padding: 12px;
+    font-size: 16px;
+  }
+  #army .unit {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  #army .unit i {
+    display: none;
+  }
+  #army .price {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+  }
+  #army .price small {
+    display: inline;
+    margin-left: 6px;
+  }
+  #army .unit button {
+    grid-area: 1/2/3/3;
+    max-width: 108px;
+  }
+  #army .modes,
+  #army .lanes {
+    gap: 4px;
+  }
+  #army .lanes > div,
+  #army .modes section {
+    padding: 5px 2px;
+  }
+  #army .lanes small {
+    min-height: 38px;
+  }
+  #army .lanes .enemy,
+  #army select {
+    font-size: 13px;
+  }
+  #army .summary,
+  #army small {
+    font-size: 14px;
+  }
+  #army h3 {
+    font-size: 20px;
+  }
+  #atlas #army button {
+    padding: 6px;
+  }
+}
+@media (min-width: 581px) and (max-height: 700px) {
+  #atlas #army {
+    padding: 12px 20px;
+  }
+  #army .unit {
+    padding: 6px 0;
+  }
+  #army .modes section {
+    padding: 9px;
+  }
+  #army .summary {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 580px) {
+  #army .lanes select {
+    font-size: 14px;
+  }
+}
+#atlas .provinceName {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#atlas .provinceName:hover {
+  border-color: white;
+}
+#atlas #build {
+  background: #66342b;
+}
+#atlas #construction {
+  padding: 0;
+  width: min(780px, 96vw);
+  max-height: 94dvh;
+  font-size: 17px;
+  background: linear-gradient(130deg, #163339, #091b20);
+}
+#construction .cityHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 13px 22px;
+  border-bottom: 1px solid #cbac70;
+  background: linear-gradient(95deg, var(--accent), #141e24);
+}
+#construction h2 {
+  margin: 0;
+  line-height: 1.1;
+}
+#atlas #leaveCity {
+  font-size: 26px;
+  background: transparent;
+  border: none;
+}
+#construction .cityStats {
+  margin: 12px 0 6px;
+}
+#construction p {
+  margin: 5px 0 10px;
+  line-height: 1.15;
+}
+#construction .project {
+  color: #ffda8c;
+  margin: 10px;
+}
+#construction progress {
+  display: block;
+  accent-color: #ce9959;
+  margin: 4px auto;
+}
+#construction .catalogue {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 0 15px;
+}
+#construction section {
+  padding: 10px 12px;
+  background: #07181db0;
+  border: 1px solid #a787516b;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+#construction .buildingTitle,
+#construction .buy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#atlas #construction svg {
+  width: 44px;
+  background: var(--accent);
+  padding: 5px;
+  border: 1px solid #be9d65;
+}
+#construction b {
+  display: block;
+  color: #ffda99;
+  font-weight: 400;
+  font-size: 19px;
+}
+#construction .cityStats b {
+  display: inline;
+}
+#construction section p {
+  color: #add8be;
+  font-size: 16px;
+  margin: 8px 0;
+}
+#construction small {
+  color: #decca9;
+  font-size: 15px;
+}
+#construction .buy {
+  margin-top: auto;
+  justify-content: space-between;
+}
+#atlas #construction .buy button {
+  font-size: 16px;
+  padding: 4px 10px;
+}
+#atlas #construction button:disabled {
+  border-color: transparent;
+  background: none;
+  color: #adbbb3;
+  cursor: default;
+}
+#atlas #toAtlas {
+  margin: 12px auto;
+  padding-inline: 36px;
+}
+#completion {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #112a2f;
+  color: #ffdf99;
+  border: 1px solid #ddae64;
+  padding: 10px 20px;
+  pointer-events: none;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  #atlas header {
+    gap: 5px;
+  }
+  #atlas header strong {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #atlas #construction .catalogue {
+    grid-template-columns: 1fr;
+    padding: 0 8px;
+  }
+  #atlas header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+  }
+  #atlas output {
+    grid-area: 2/1/3/4;
+  }
+  #atlas header button {
+    font-size: 14px;
+    padding: 5px 3px;
+  }
+  #atlas #construction p {
+    padding: 0 6px;
+  }
+}
+@media (min-width: 701px) and (max-height: 720px) {
+  #atlas #construction .cityHead {
+    padding: 6px 16px;
+  }
+  #construction .cityHead h2 {
+    font-size: 27px;
+  }
+  #construction .catalogue {
+    gap: 6px;
+  }
+  #construction section {
+    padding: 5px 9px;
+  }
+  #construction section p {
+    margin: 4px 0;
+  }
+  #construction .cityStats {
+    margin: 4px 0;
+  }
+  #atlas #construction svg {
+    width: 36px;
+  }
+  #atlas #toAtlas {
+    margin: 5px auto;
+    padding-block: 3px;
+  }
+  #construction p {
+    margin: 3px 0 5px;
+  }
+  #construction .project {
+    margin: 4px;
+  }
+}
+#atlas #province {
+  padding: 0;
+  width: min(96vw, 760px);
+  max-height: 94dvh;
+  background: #0d2329;
+  color: #fff1ce;
+  text-align: left;
+  font-size: 18px;
+}
+#province .provinceTop,
+#province .provinceBottom,
+#province .facts,
+#province .views,
+#province .census {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#province .provinceTop {
+  padding: 18px 26px;
+  min-height: 116px;
+  background: linear-gradient(90deg, #07151beb, #0c20278c 55%, #06101b26);
+  border-bottom: 1px solid #cfab6a;
+}
+#province h2 {
+  margin: 0;
+  font-size: 43px;
+  color: #fff0c7;
+}
+#atlas #province .provinceTop button {
+  align-self: flex-start;
+  padding: 0 9px;
+  font-size: 25px;
+  background: #0b2025ce;
+}
+#province .facts {
+  padding: 13px 26px;
+  color: #d1c8af;
+}
+#province .facts > div:last-child {
+  text-align: right;
+}
+#province .facts b {
+  display: block;
+  color: #ffe0a3;
+  font: 25px Royal;
+}
+#province .views {
+  border-block: 1px solid #ac905855;
+}
+#atlas #province .views button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+}
+#atlas #province .views button[aria-pressed='true'] {
+  background: #dfb56322;
+  box-shadow: inset 0 -2px #d5ab63;
+}
+#atlas #province button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  outline: 0;
+}
+#province .census {
+  padding: 15px 25px;
+  gap: 28px;
+  min-height: 252px;
+}
+#province .pie {
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px #0a191c,
+    0 0 0 5px #bb9a60;
+}
+#province .groups {
+  flex: 1;
+  font-size: 17px;
+}
+#province .groups > div {
+  display: grid;
+  grid-template-columns: 1.55fr 0.83fr 0.6fr 1.2fr;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid #f5d39823;
+  text-align: right;
+}
+#province .groups > div > div:first-child,
+#province .groupTitles small:first-child {
+  text-align: left;
+}
+#province i {
+  display: inline-block;
+  width: 0.63em;
+  height: 0.63em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+}
+#province small,
+#province p {
+  color: #d6c9b2;
+  font-size: 15px;
+}
+#province p {
+  margin: 9px 0 0;
+  line-height: 1.25;
+}
+#province .provinceBottom {
+  padding: 12px 22px;
+  border-top: 1px solid #cbac7055;
+}
+@media (max-width: 650px) {
+  #atlas #province {
+    font-size: 15px;
+  }
+  #province .census {
+    flex-direction: column;
+    padding: 14px 9px;
+    gap: 11px;
+  }
+  #province .pie {
+    width: 104px;
+  }
+  #province .groups {
+    width: 100%;
+    font-size: 14px;
+  }
+  #province .groups > div {
+    grid-template-columns: 1.55fr 0.72fr 0.6fr 1.18fr;
+  }
+  #province small,
+  #province p {
+    font-size: 13px;
+  }
+  #province .facts,
+  #province .provinceBottom,
+  #province .provinceTop {
+    padding: 9px;
+    min-height: 0;
+  }
+  #province .facts b {
+    font-size: 20px;
+  }
+  #province h2 {
+    font-size: 31px;
+  }
+  #atlas #province button {
+    padding: 5px;
+  }
+}
+#army .armyTabs,
+#army .counts,
+#missions .orders {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+#atlas #army .armyTabs button {
+  margin: 0;
+  flex: 1;
+}
+#atlas #army .armyTabs button[aria-pressed='true'] {
+  background: #784033;
+  color: #ffe5ae;
+}
+#army .counts div {
+  padding: 6px;
+  color: #ffdf9b;
+}
+#atlas #scoutPin,
+#atlas #scoutControl {
+  position: absolute;
+  padding: 0;
+}
+#atlas #scoutPin {
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 2px 2px #0008);
+  border-radius: 50%;
+}
+#atlas #scoutPin svg {
+  width: 34px;
+}
+#atlas #scoutControl:not([hidden]) {
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  background: #0b2329;
+}
+#atlas .picking canvas {
+  cursor: crosshair;
+}
+#atlas .picking #scoutControl {
+  background: #7d372d;
+}
+#atlas #missions {
+  width: min(480px, 94vw);
+  padding: 22px;
+  font-size: 18px;
+}
+#missions h2 {
+  margin-bottom: 10px;
+}
+#atlas #missions button {
+  margin: 0;
+  font-size: 17px;
+  padding: 6px 12px;
+}
+#atlas #missions .orders button:first-child {
+  background: #75372e;
+}
+#atlas #reports {
+  max-height: 24vh;
+  overflow: auto;
+}
+#atlas #reports button {
+  margin: 6px auto;
+}
+#province .pie {
+  display: grid;
+  place-items: center;
+  font: clamp(22px, 3vw, 34px) Georgia;
+  color: #402b1c;
+}
+#treasury {
+  grid-template-columns: 1.1fr 1.1fr 1.3fr 0.9fr 1fr 0.85fr 1fr;
+}
+#atlas #treasury button {
+  gap: 0.4em;
+}
+#atlas #treasury #endTurn {
+  width: 100%;
+}
+#atlas #finances,
+#atlas #settlement {
+  max-height: 92dvh;
+}
+#atlas #settlement {
+  font-size: 18px;
+  padding: 20px;
+}
+#atlas #settlement button,
+#atlas #finances #toSettlers,
+#atlas #prepare {
+  margin: 10px auto;
+  padding: 7px 14px;
+}
+#atlas #prepare:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#atlas #frontier {
+  max-height: 24vh;
+  overflow: auto;
+}
+#atlas #frontier button {
+  width: 100%;
+  margin-bottom: 5px;
+}
+.localFood {
+  font-size: 16px;
+  text-align: center;
+  color: #b7deae;
+  padding: 0 6px 10px;
+}
+@media (max-width: 1080px) {
+  #treasury {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  #atlas #treasury button {
+    grid-column: span 3;
+    font-size: 14px;
+  }
+  #atlas #treasury button:nth-child(n + 5),
+  #atlas #treasury #armyButton,
+  #atlas #treasury #endTurn {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 540px) {
+  #atlas #treasury button {
+    font-size: 12px;
+    text-align: center;
+  }
+  #atlas #treasury svg,
+  #atlas #armyButton span {
+    display: none;
+  }
+  #atlas #treasury #endTurn {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1081px) and (max-width: 1280px) {
+  #atlas #treasury button {
+    font-size: 14px;
+  }
+}
+#atlas #finances {
+  overflow-y: auto;
+}
+#atlas {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+}
+#commands {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  background: #091b20;
+  padding: 5px;
+  border-bottom: 1px solid #866942;
+}
+#commands select,
+#atlas #commands button {
+  font: inherit;
+  font-size: 0.9em;
+  padding: 3px 20px;
+  border: 1px solid #b08c56;
+  color: #ffe2aa;
+}
+#commands select {
+  background: #102d30;
+  max-width: 36vw;
+}
+#atlas #commands #build {
+  background: #64342b;
+}
+#atlas .wagon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #763d28;
+  box-shadow: 0 1px 4px #141412;
+  font: 16px Georgia;
+}
+#atlas .wagon.current {
+  outline: 2px solid #ffdc78;
+}
+#atlas #settlerHint,
+#atlas #arrival {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  background: #45211c;
+  z-index: 2;
+  font-size: 16px;
+  max-width: 65%;
+}
+#atlas #arrival {
+  top: 10px;
+  bottom: auto;
+}
+@media (max-width: 700px) {
+  #atlas header {
+    grid-template-columns: 1fr 1fr;
+  }
+  #atlas header strong {
+    display: flex;
+    grid-area: 2/1;
+    font-size: 16px;
+  }
+  #atlas header output {
+    grid-area: 2/2;
+    font-size: 12px;
+  }
+  #atlas #commands button,
+  #commands select {
+    padding: 4px;
+    font-size: 14px;
+  }
+  #atlas #settlerHint {
+    bottom: 65px;
+  }
+}
+#atlas button[hidden] {
+  display: none !important;
+}
+#atlas article.dispatch .provinceName,
+#atlas article.dispatch .wagon {
+  pointer-events: none;
+  opacity: 0.6;
+}
+#atlas article.dispatch canvas {
+  cursor: crosshair;
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  #atlas header strong {
+    display: flex;
+    font-size: 16px;
+  }
+}
+#atlas #academy {
+  width: min(960px, 96vw);
+  max-height: 94dvh;
+  padding: 0 20px 12px;
+  background: linear-gradient(130deg, #19393b, #09181e);
+  font-size: 17px;
+}
+.academyTop,
+.branches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.academyTop {
+  padding: 14px 0 6px;
+  text-align: left;
+}
+.academyTop h2 {
+  margin: 0;
+}
+#academy small {
+  color: #dac69c;
+  font-size: 15px;
+}
+.studyStatus {
+  color: #f8d99c;
+  margin-bottom: 10px;
+}
+#atlas #academy .branches button {
+  flex: 1;
+}
+#atlas #academy [aria-pressed='true'] {
+  background: #79382d;
+}
+#academy .eras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+#academy h3 {
+  font: 28px Royal;
+  color: #ffe1a4;
+  margin: 10px 0 0;
+}
+#atlas #academy .topic {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  align-items: start;
+  margin-top: 9px;
+  min-height: 116px;
+  padding: 10px 13px;
+  gap: 4px;
+  border-color: #b99a62;
+  background: #122d32;
+}
+#atlas #academy .topic:hover:enabled {
+  background: #225054;
+}
+#atlas #academy .topic:disabled {
+  cursor: default;
+  background: #0b2025;
+  border-color: #58605a;
+  color: #d1c8b6;
+}
+#atlas #academy .topic.active {
+  background: #533127;
+  border-color: #edbc73;
+  color: #ffe4aa;
+}
+#atlas #academy .topic.known {
+  border-color: #72a78b;
+  background: #153933;
+  color: #bcf0cb;
+}
+#atlas #academy .topic span {
+  font-size: 15px;
+  display: block;
+  color: #e1ded2;
+  text-wrap: balance;
+}
+#academy .topic em {
+  font-style: normal;
+  font-size: 15px;
+  margin-top: auto;
+  color: #edc184;
+}
+#academy .topic small {
+  color: #f5ae8f;
+}
+#academy p {
+  font-size: 15px;
+  color: #dfd6c3;
+  margin: 12px 0;
+}
+#atlas #research {
+  background: #253b38;
+}
+#atlas #army .unit small {
+  font-size: 14px;
+}
+#atlas .lanes select {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  #academy .eras {
+    grid-template-columns: 1fr;
+  }
+  #atlas #academy .topic {
+    min-height: 0;
+  }
+  #atlas #academy .branches button {
+    padding: 6px 2px;
+  }
+  #atlas #commands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  #atlas #commands select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  #atlas #commands button {
+    width: 100%;
+  }
+}
+@media (min-width: 701px) and (max-height: 740px) {
+  #atlas #academy {
+    padding: 0 14px 6px;
+  }
+  .academyTop {
+    padding: 5px 0;
+  }
+  .academyTop h2 {
+    font-size: 27px;
+  }
+  #academy h3 {
+    font-size: 24px;
+    margin: 3px 0 0;
+  }
+  #atlas #academy .topic {
+    min-height: 98px;
+    margin-top: 5px;
+    gap: 2px;
+    padding: 5px 9px;
+  }
+  #academy p {
+    margin: 5px 0;
+  }
+}
+#atlas #army .counts button {
+  padding: 3px 7px;
+  font-size: 14px;
+}
+#atlas #threats {
+  background: #09090b;
+  color: #ffebcd;
+  border-color: #9c8875;
+}
+#atlas #threats.alarm {
+  background: #812f21;
+  border-color: #ffaf65;
+}
+#atlas #hostiles {
+  width: min(94vw, 510px);
+  max-height: 89dvh;
+  background: linear-gradient(#212026, #101115);
+  padding: 22px;
+  font-size: 18px;
+}
+#hostiles h2 {
+  margin-bottom: 10px;
+}
+#hostiles p {
+  font-size: 16px;
+  line-height: 1.3;
+}
+#atlas #hostiles button {
+  margin: 7px auto;
+  width: 100%;
+  background: #28262b;
+}
+#atlas #hostiles button:hover {
+  background: #52332b;
+}
+#hostiles .warning {
+  background: #642a20;
+  padding: 12px;
+  color: #fff1c6;
+}
+#hostiles .warning p {
+  margin: 5px 0 0;
+}
+#atlas #hostiles button:last-child {
+  background: #183639;
+  width: auto;
+}
+@media (max-width: 840px) {
+  #atlas #commands {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+  }
+  #atlas #commands > * {
+    grid-column: span 2;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 4px;
+    font-size: 14px;
+  }
+  #atlas #commands #build,
+  #atlas #commands #threats {
+    grid-column: span 3;
+  }
+}
+#atlas #council {
+  padding: 0 22px 16px;
+  width: min(810px, 96vw);
+  max-height: 94dvh;
+  text-align: left;
+  font-size: 17px;
+  background: linear-gradient(130deg, #1c3839, #07181f);
+}
+#council h2 {
+  margin: 0;
+}
+#council h3 {
+  font: 25px Royal;
+  color: #efd093;
+  margin: 8px 0;
+}
+#council .branches button {
+  flex: 1;
+}
+#atlas #council [aria-pressed='true'],
+#atlas #houses.auction {
+  background: #853d31;
+}
+#council .balance {
+  display: flex;
+  margin: 14px 0;
+  color: #101c21;
+  text-align: center;
+  line-height: 28px;
+  font-weight: bold;
+}
+#council .dynasties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#council section {
+  background: #07161cb0;
+  border: 1px solid #ae955060;
+  padding: 12px;
+}
+#council .favored {
+  border-color: var(--herald);
+  background: #234340;
+}
+#council .family {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--herald);
+  font: 26px Royal;
+}
+#council i {
+  font: 30px Georgia;
+  display: grid;
+  place-items: center;
+  color: #132125;
+  background: var(--herald);
+  height: 46px;
+  width: 40px;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+}
+#council .family strong {
+  margin-left: auto;
+}
+#council small {
+  display: block;
+  font: 15px Book;
+  color: #cfc8ae;
+}
+#council p {
+  margin: 9px 0;
+  line-height: 1.2;
+}
+#atlas #council section button {
+  display: inline-block;
+  margin: 7px 6px 0 0;
+  padding: 4px 10px;
+}
+#atlas #council button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+#council .estate {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #dcbe7b42;
+  padding: 8px 0;
+}
+#council .estate b {
+  min-width: 110px;
+}
+#council summary {
+  cursor: pointer;
+  color: #dfba74;
+}
+#council .danger {
+  color: #ffa690;
+}
+@media (max-width: 1050px) {
+  #atlas[data-culture='fancesca'] #commands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  #atlas[data-culture='fancesca'] #commands > * {
+    grid-column: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 4px;
+    min-width: 0;
+  }
+}
+@media (max-width: 680px) {
+  #council .dynasties {
+    grid-template-columns: 1fr;
+  }
+  #atlas #council {
+    padding: 0 9px 12px;
+    font-size: 15px;
+  }
+  #atlas #council .branches button {
+    padding: 6px 1px;
+  }
+  #council .balance {
+    font-size: 12px;
+  }
+}
+#atlas #bonds {
+  color: #ffd49b;
+  background: linear-gradient(#563349, #261d32);
+}
+#atlas #council:has(select) {
+  background: linear-gradient(135deg, #39253b, #0e1928);
+}
+#council select {
+  font: inherit;
+  padding: 9px;
+  color: #ffdfaa;
+  background: #221f2b;
+  border: 1px solid #b69260;
+  width: 100%;
+}
+#council [data-act] {
+  width: 100%;
+  margin-bottom: 6px;
+}

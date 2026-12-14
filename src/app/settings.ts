@@ -1,0 +1,77 @@
+export type Options = { size: number; low: number; high: number; rivals: number }
+export function settings(root: HTMLElement) {
+  const box = document.createElement('div')
+  box.id = 'worldSettings'
+  box.hidden = true
+  root.querySelector('.spread')!.after(box)
+  box.innerHTML =
+    '<h2>Размер карты</h2><div class="sizes">' +
+    ['Маленькая', 'Средняя', 'Большая']
+      .map(
+        (s, i) =>
+          '<button data-size="' +
+          i +
+          '">' +
+          s +
+          '<br><span>' +
+          [96, 162, 270][i] +
+          ' провинций</span></button>',
+      )
+      .join('') +
+    '</div><label><input type="checkbox"> Случайное число обителей</label>' +
+    ['Обители нейтралов', 'Максимум', 'Вражеские державы']
+      .map(
+        (s, i) =>
+          '<label><span>' +
+          s +
+          '</span> <b></b><input type="range" min="0" value="' +
+          [12, 16, 2][i] +
+          '"></label>',
+      )
+      .join('') +
+    '<p>Каждая держава начинает с одной столицы. Значение 0 отключает соответствующих противников.</p>'
+  const [random, a, b, c] = box.querySelectorAll('input')
+  const buttons = box.querySelectorAll('button')
+  let size = 1
+  function update() {
+    b.parentElement!.hidden = !random.checked
+    a.previousElementSibling!.previousElementSibling!.textContent = random.checked
+      ? 'Минимум обителей'
+      : 'Обители нейтралов'
+    for (const el of [a, b, c]) el.previousElementSibling!.textContent = el.value + ' / ' + el.max
+  }
+  buttons.forEach(
+    (el, i) =>
+      (el.onclick = () => {
+        size = i
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === el)))
+        a.max = b.max = String([12, 18, 30][i])
+        c.max = String([3, 5, 8][i])
+        update()
+      }),
+  )
+  random.onchange = () => {
+    if (random.checked && a.value === b.value && +a.value > 0)
+      a.value = String(Math.max(0, +a.value - 4))
+    update()
+  }
+  a.oninput = () => {
+    if (+a.value > +b.value) b.value = a.value
+    update()
+  }
+  b.oninput = () => {
+    if (+b.value < +a.value) a.value = b.value
+    update()
+  }
+  c.oninput = update
+  buttons[1].click()
+  return {
+    box,
+    read: (): Options => ({
+      size: [96, 162, 270][size],
+      low: +a.value,
+      high: random.checked ? +b.value : +a.value,
+      rivals: +c.value,
+    }),
+  }
+}
